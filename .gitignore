@@ -1,0 +1,7 @@
+vendor/
+/build/
+/dist/
+*.zip
+.phpunit.cache/
+.phpunit.result.cache
+/core

@@ -1,0 +1,14 @@
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "hitechcloud-token"
+description = "HiTechCloud personal access token / OTE token / refresh token"
+regex = '''\b(hbuat|hbote|hcr)_[A-Za-z0-9]{24,}\b'''
+tags = ["hitechcloud", "token"]
+
+[allowlist]
+description = "obvious test fixtures"
+regexes = ['''hbuat_testtoken[a-z]*''', '''hbuat_x{8,}''']

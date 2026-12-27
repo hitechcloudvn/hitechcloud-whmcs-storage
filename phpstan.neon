@@ -1,0 +1,15 @@
+parameters:
+    level: 6
+    paths:
+        - modules/servers/hitechcloud_storage
+
+    bootstrapFiles:
+        - core/stubs/whmcs.php
+        - core/modules/addons/hitechcloud/vendor/autoload.php
+    scanFiles:
+        - core/modules/addons/hitechcloud/bootstrap.php
+
+    scanDirectories:
+        - core/modules/addons/hitechcloud/lib
+
+    treatPhpDocTypesAsCertain: false
