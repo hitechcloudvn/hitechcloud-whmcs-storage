@@ -1,11 +1,18 @@
-# HiTechCloud Lưu trữ đám mây (S3, vStorage, NAS) cho WHMCS
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Lưu trữ đám mây cho WHMCS: Lưu trữ đám mây của HiTechCloud thành sản phẩm WHMCS: đặt đơn, gia hạn, khách tự quản lý"></p>
 
-[English](README.md)
+# HiTechCloud Lưu trữ đám mây cho WHMCS
 
-Module cấp phát WHMCS `hitechcloud_storage`: bán lại dịch vụ **Lưu trữ đám mây (S3, vStorage, NAS)** của HiTechCloud qua User API
-công khai của my.hitechcloud.vn. Cần addon lõi
-[hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core) (giữ thông tin đăng nhập, HTTP client dùng SDK
-PHP chính thức, nhập sản phẩm và đồng bộ hằng ngày).
+[English](README.md) · **Tiếng Việt**
+
+Module cấp phát WHMCS `hitechcloud_storage` dành cho đại lý HiTechCloud. Module bán lưu trữ S3, vStorage và NAS, và gọi User API công khai của [my.hitechcloud.vn](https://my.hitechcloud.vn) để đặt, gia hạn, tạm ngưng và huỷ từng dịch vụ. Cần addon lõi [hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core) để giữ thông tin đăng nhập, nhập sản phẩm và đồng bộ hằng ngày.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-whmcs-storage-vi.pptx), [PDF](docs/presentation/hitechcloud-whmcs-storage-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Module WHMCS làm được gì: Đặt đơn khi khách trả tiền; Bucket và sub-user; Khoá S3; Gia hạn và nâng cấp; Tạm ngưng rõ ràng; Tab quản trị"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Khách trả tiền → Module đặt đơn → Trả hoá đơn → Kho lưu trữ sẵn sàng"></p>
 
 ## Ánh xạ hàm
 
@@ -20,10 +27,6 @@ PHP chính thức, nhập sản phẩm và đồng bộ hằng ngày).
 | TestConnection | `GET /details` bằng token của server |
 | Trang khách | Thông tin dịch vụ từ API (không hiển thị bí mật) và các thao tác bên dưới |
 | Quản trị | Tab dịch vụ: mã upstream (gõ mã để liên kết dịch vụ upstream có sẵn), trạng thái, ngày hết hạn, đơn / hoá đơn, ghi chú. Nút: "Sync from HiTechCloud" và mọi thao tác bên dưới không cần nhập liệu (thao tác cần nhập liệu nằm ở trang khách) |
-
-
-
-
 
 ## Thao tác dịch vụ
 
@@ -75,3 +78,7 @@ install --working-dir=core`, rồi chạy `core/modules/addons/hitechcloud/vendo
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
