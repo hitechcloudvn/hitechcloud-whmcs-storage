@@ -1,11 +1,18 @@
-# HiTechCloud Cloud storage (S3, vStorage, NAS) for WHMCS
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Cloud Storage for WHMCS: Cloud Storage from HiTechCloud as a WHMCS product: order, renewal and customer controls"></p>
 
-[Tiếng Việt](README.vi.md)
+# HiTechCloud Cloud Storage for WHMCS
 
-WHMCS provisioning module `hitechcloud_storage`: resell HiTechCloud **Cloud storage (S3, vStorage, NAS)** services through the
-public User API of my.hitechcloud.vn. Needs the core addon
-[hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core), which holds the credentials, the HTTP client
-(official PHP SDK), product import and the daily sync.
+**English** · [Tiếng Việt](README.vi.md)
+
+WHMCS provisioning module `hitechcloud_storage` for resellers of HiTechCloud. It sells S3 object storage, vStorage and NAS, and calls the public User API of [my.hitechcloud.vn](https://my.hitechcloud.vn) to order, renew, suspend and cancel each service. It needs the core addon [hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core), which stores the credentials, imports products and runs the daily sync.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-whmcs-storage-en.pptx), [PDF](docs/presentation/hitechcloud-whmcs-storage-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the WHMCS module does: Order on payment; Buckets and sub-users; S3 keys; Renewal and upgrade; Clear suspension; Admin service tab"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Customer pays → Module orders → Invoice settled → Storage ready"></p>
 
 ## Function mapping
 
@@ -14,16 +21,12 @@ public User API of my.hitechcloud.vn. Needs the core addon
 | CreateAccount | `POST /order/{product}` (cycle from the service, configurable options mapped to upstream custom fields), then the invoice is paid from your credit. Idempotent: a retry after a failed payment pays the same invoice, never orders twice |
 | SuspendAccount | The User API has no suspend for this service type: suspend is local only and the module says so in the service note. |
 | UnsuspendAccount | Reverses what suspend did (power on if it powered off) |
-| TerminateAccount | `POST /service/{id}/cancel` — a cancellation request, at the end of the upstream period or immediately (setting "On terminate"). Reported as a request, not as a completed deletion |
+| TerminateAccount | `POST /service/{id}/cancel`: a cancellation request, at the end of the upstream period or immediately (setting "On terminate"). Reported as a request, not as a completed deletion |
 | Renew | `POST /service/{id}/renew`, invoice paid from credit |
 | ChangePackage | Only if the service offers the new product in `GET /service/{id}/upgrade`; otherwise refused with a clear error |
 | TestConnection | `GET /details` with the server's token |
 | Client area | Service details from the API (secrets never shown) and the actions below |
 | Admin | Service tab: upstream ID (type an ID to link an existing upstream service), status, next due, order / invoice, notes. Buttons: "Sync from HiTechCloud" and every action below that needs no input (actions with input are in the client area) |
-
-
-
-
 
 ## Service actions
 
@@ -75,3 +78,7 @@ Tests need the core next to the module: `git clone https://github.com/hitechclou
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
